@@ -74,395 +74,142 @@ body { background-color: var(--bg-color); font-family: 'Inter', system-ui, -appl
 }
 
 /* =========================================================
-   REDISEÑO VISUAL INSTITUCIONAL
-   Solo presentación: no modifica funciones, reglas ni IDs.
+   REDISEÑO FIEL A LA IMAGEN DE REFERENCIA
+   Solo presentación: no modifica lógica ni funciones.
    ========================================================= */
-:root {
-  --primary-color: #173f66;
-  --navy: #123653;
-  --navy-deep: #0d2942;
-  --gold: #d5ad55;
-  --page: #f3f6fa;
-  --ink: #243447;
-  --muted: #667789;
-  --line: #e2e8f0;
-  --success-deep: #16734a;
-}
-* { box-sizing: border-box; }
-body {
-  background: var(--page);
-  color: var(--ink);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  padding-bottom: 3rem;
-}
-.container.py-2 { max-width: 1440px; padding-top: 18px !important; }
-.app-header {
-  position: relative;
-  overflow: hidden;
-  min-height: 142px;
-  padding: 28px 24px !important;
-  margin-bottom: 22px;
-  border-radius: 18px !important;
-  background: linear-gradient(115deg, var(--navy-deep), #1d527b 72%, #28658b);
-  box-shadow: 0 12px 30px rgba(13, 41, 66, .16);
-  text-align: left;
-  align-items: flex-start !important;
-}
-.app-header:after {
-  content: "";
-  position: absolute;
-  width: 260px; height: 260px;
-  right: -55px; top: -120px;
-  border: 1px solid rgba(255,255,255,.18);
-  border-radius: 50%;
-  box-shadow: 0 0 0 28px rgba(255,255,255,.035), 0 0 0 58px rgba(255,255,255,.025);
-}
-.app-header h1 {
-  position: relative; z-index: 1;
-  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
-  font-weight: 750; letter-spacing: -.5px;
-}
-.app-header h1 i { color: var(--gold); }
-.app-header p {
-  position: relative; z-index: 1;
-  margin-top: 7px; font-size: .95rem; color: rgba(255,255,255,.82);
-}
-#pills-tab {
-  display: flex; gap: 8px;
-  padding: 7px; width: fit-content; max-width: 100%;
-  margin: 0 auto 20px !important;
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  background: #fff;
-  box-shadow: 0 4px 14px rgba(25,45,65,.045);
-}
-#pills-tab .nav-link {
-  border-radius: 9px; padding: 11px 22px !important;
-  color: #536579; font-weight: 650; transition: .2s ease;
-}
-#pills-tab .nav-link.active {
-  color: #fff; background: var(--navy);
-  box-shadow: 0 4px 10px rgba(18,54,83,.18);
-}
-.card {
-  overflow: hidden;
-  border: 1px solid rgba(220,228,237,.9);
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 5px 18px rgba(24,49,75,.045);
-  margin-bottom: 18px;
-}
-.card:hover { box-shadow: 0 8px 24px rgba(24,49,75,.075); }
-.card-header {
-  display: flex; align-items: center;
-  min-height: 54px;
-  padding: 14px 19px;
-  background: #fff;
-  border-bottom: 1px solid var(--line);
-  color: var(--navy);
-  font-size: .82rem; font-weight: 750;
-  letter-spacing: .055em;
-}
-.card-header i { color: #b18a36; font-size: 1.05rem; }
-.card-body { padding: 21px; }
-.form-label {
-  color: #42556a; font-size: .82rem;
-  font-weight: 650; margin-bottom: 7px;
-}
-.form-control, .form-select {
-  min-height: 44px;
-  border: 1px solid #d7e0e9;
-  border-radius: 9px;
-  padding: 10px 12px;
-  color: #243447; background-color: #fff;
-  font-size: .91rem;
-}
-.form-control:focus, .form-select:focus {
-  border-color: #6e94b4;
-  box-shadow: 0 0 0 3px rgba(35,91,133,.12);
-}
-.form-control[readonly] { background: #f4f7fa; }
-.input-group-text {
-  border-color: #d7e0e9; background: #f4f7fa;
-  color: #61758a; font-weight: 700;
-}
-.icon-box {
-  width: 70px; height: 70px; border-radius: 14px;
-  background: #edf3f8; color: var(--navy);
-}
-.modo-edicion {
-  border: 1px solid #f1d48b;
-  border-left: 5px solid #d6a63c;
-  border-radius: 10px;
-  background: #fff8e8;
-  color: #805d18;
-}
-.observaciones-box {
-  border: 1px dashed #bdcbd9;
-  border-radius: 10px;
-  background: #f6f8fb;
-  color: #3d5064;
-  font-size: .88rem;
-  line-height: 1.7;
-}
-.btn {
-  border-radius: 9px;
-  font-weight: 650;
-  transition: transform .18s ease, box-shadow .18s ease;
-}
-.btn:hover { transform: translateY(-1px); }
-.btn-primary { background: var(--navy); border-color: var(--navy); }
-.btn-primary:hover, .btn-primary:focus {
-  background: #204f73; border-color: #204f73;
-}
-.btn-success { background: #18764e; border-color: #18764e; }
-.btn-info { background: #397b9f; border-color: #397b9f; }
-.btn-action {
-  min-width: 116px; min-height: 76px;
-  border-radius: 11px; letter-spacing: .035em;
-  box-shadow: 0 3px 9px rgba(20,40,60,.06);
-}
-.btn-action i { font-size: 1.35rem; }
-#comparendoForm > .d-flex.flex-wrap {
-  padding-top: 20px !important;
-  border-top: 1px solid #dce4ec !important;
-}
-.bg-success.bg-opacity-10 {
-  background: #eaf6ef !important;
-}
-.border-success.border-opacity-25 { border-color: #b8dfc8 !important; }
-.text-success { color: var(--success-deep) !important; }
-#total { font-size: 1.25rem !important; }
-#pills-consolidado .card-header.bg-primary {
-  background: #edf3f8 !important; color: var(--navy) !important;
-}
-.table-responsive { border-radius: 10px; }
-.table-consolidado {
-  min-width: 1250px;
-  margin-bottom: 0;
-}
-.table-consolidado th {
-  padding: 13px 12px;
-  background: #edf2f7;
-  color: #344b61;
-  border-color: #dce4ec;
-  font-size: .72rem;
-  font-weight: 750;
-  letter-spacing: .035em;
-}
-.table-consolidado td {
-  padding: 12px;
-  color: #405367;
-  border-color: #e5ebf1;
-  font-size: .82rem;
-}
-.table-consolidado tbody tr:hover { background: #f5f8fb; }
-.table-consolidado tfoot td {
-  padding: 14px 12px;
-  background: #edf3f8;
-  color: var(--navy);
-  font-weight: 750;
-}
-.modal-content { border: 0; border-radius: 15px; overflow: hidden; }
-.modal-header.bg-primary { background: var(--navy) !important; }
-.alert-custom {
-  border: 1px solid rgba(0,0,0,.04);
-  border-radius: 11px;
-  box-shadow: 0 8px 24px rgba(20,40,60,.14);
-}
-@media (max-width: 767.98px) {
-  .container.py-2 { padding-left: 12px; padding-right: 12px; }
-  .app-header { min-height: 118px; padding: 22px 18px !important; }
-  .app-header h1 { font-size: 1.25rem; }
-  .app-header p { font-size: .8rem; }
-  .card-body { padding: 16px; }
-  #pills-tab { width: 100%; }
-  #pills-tab .nav-link { flex: 1; padding: 10px 12px !important; }
-  .btn-action { flex: 1 1 calc(50% - 8px); min-width: 0; min-height: 68px; }
-  #comparendoForm > .row.g-3 > div { width: 100%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: .01ms !important; }
-}
+:root{--navy:#103b68;--navy-deep:#0b3158;--blue:#0866c5;--gold:#f2bd3f;--canvas:#edf2f7;--ink:#142b45;--line:#d6e0eb;--muted:#64748b;--green:#159957}
+*{box-sizing:border-box}
+body.app-shell{margin:0;background:linear-gradient(180deg,#eaf0f7 0,#f5f7fa 42%,#e9eff6 100%);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);padding-bottom:28px}
+.institutional-header{height:118px;background:linear-gradient(105deg,#0d3763 0%,#123f70 58%,#0a315a 100%);color:#fff;position:relative;overflow:hidden;box-shadow:0 5px 18px rgba(9,39,70,.2)}
+.header-inner{height:100%;max-width:1800px;margin:auto;padding:0 3.2%;display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative;z-index:1}
+.brand-lockup{display:flex;align-items:center;min-width:0;gap:24px}
+.brand-icon{width:112px;display:flex;justify-content:center;align-items:center;font-size:62px;color:#fff;line-height:1}
+.brand-divider{height:74px;width:4px;background:var(--gold);flex:0 0 4px}
+.brand-copy{line-height:1.15}.brand-name{font-size:clamp(18px,2.3vw,32px);font-weight:800;letter-spacing:.3px;white-space:nowrap}.brand-subtitle{font-size:clamp(13px,1.45vw,22px);font-weight:500;margin-top:5px;color:#edf4fb}
+.header-title{font-size:clamp(23px,2.8vw,42px);font-weight:800;text-align:right;white-space:nowrap;border-bottom:4px solid var(--gold);padding:0 0 7px 10px;line-height:1.1}
+.header-gold-edge{position:absolute;right:-18px;top:0;width:76px;height:118px;background:var(--gold);clip-path:polygon(70% 0,100% 0,30% 100%,0 100%)}
+.app-container{max-width:1800px;padding:20px 2.1% 0;margin:0 auto}
+.app-tabs{border-bottom:3px solid #075eb4;gap:3px;margin-bottom:12px!important}
+.app-tabs .nav-link{border:1px solid #d7e1ec;border-bottom:0;border-radius:13px 13px 0 0;padding:15px 32px;background:#f4f7fb;color:#153a63;font-size:18px;font-weight:800;box-shadow:0 2px 5px rgba(20,50,80,.05)}
+.app-tabs .nav-link.active{background:#0868c8;color:#fff;border-color:#0868c8;box-shadow:0 4px 10px rgba(0,87,170,.18)}
+.form-board{background:rgba(255,255,255,.86);border:1px solid #dbe4ee;border-radius:15px;padding:18px 20px 16px;box-shadow:0 5px 18px rgba(25,50,80,.08);display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
+.modo-edicion{grid-column:1/-1;margin:0}
+.form-card{min-width:0;background:#fff;border:1px solid #d9e2ec;border-radius:12px;overflow:hidden;box-shadow:0 2px 7px rgba(17,48,79,.09);margin:0;transition:box-shadow .18s ease}
+.form-card:hover{box-shadow:0 4px 12px rgba(17,48,79,.12)}
+.section-heading{height:48px;background:linear-gradient(100deg,#123e6c,#0c345e);color:#fff;display:flex;align-items:center;gap:16px;padding:0 20px;font-size:18px;font-weight:800;text-transform:none}
+.section-heading i{font-size:23px;color:#fff}.section-heading .gold-icon{color:var(--gold)}
+.section-content{padding:14px 16px 16px}
+.two-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px;align-content:center;min-height:138px}
+.field{min-width:0}.field-full{grid-column:1/-1}
+.form-label{font-size:15px;font-weight:750;color:#172f4b;margin-bottom:7px}
+.form-label b{color:#df3d35;font-size:17px}
+.form-control,.form-select{height:43px;border:1.5px solid #bdcbd9;border-radius:7px;padding:8px 12px;font-size:15px;color:#24364a;background-color:#fff;box-shadow:inset 0 1px 2px rgba(15,40,65,.035)}
+.form-control:focus,.form-select:focus{border-color:#2581d3;box-shadow:0 0 0 3px rgba(16,111,195,.13)}
+.form-control[readonly]{background:#eaf0f6;color:#183b60;font-weight:800}
+.input-group-text{background:#f0f4f8;border-color:#bdcbd9;color:#23496e;font-weight:800}
+.service-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;min-height:134px;align-content:center}
+.payment-fields{min-height:134px;display:flex;align-items:flex-start}
+.totals-card .section-content{padding:7px}
+.totals-strip{display:grid;grid-template-columns:1fr 1fr 1.12fr;gap:0;background:#d8eaff;border-radius:9px;overflow:hidden;min-height:90px;align-items:stretch}
+.total-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 10px;position:relative;color:#123a65}
+.total-cell+.total-cell:before{content:"";position:absolute;left:0;top:15%;height:70%;width:2px;background:#1266b4}
+.total-cell label{font-size:17px;font-weight:800;margin:0 0 3px}
+.total-cell input{width:100%;height:auto!important;padding:0!important;border:0!important;background:transparent!important;text-align:center;font-size:29px;font-weight:850;color:#103b68!important;box-shadow:none!important}
+.total-highlight{background:linear-gradient(135deg,#103b68,#082b50);border-radius:10px;margin:4px;color:#fff;box-shadow:0 2px 6px rgba(8,35,64,.2)}
+.total-highlight:before{display:none}.total-highlight label{color:#fff}.total-highlight input{color:var(--gold)!important;font-size:31px}
+.observations-card .section-content{padding:10px 12px}
+.observaciones-box{min-height:82px;max-height:120px;overflow:auto;background:#edf2f7;border:1.5px solid #c5d0dc;border-radius:7px;padding:12px 14px;font-family:Inter,system-ui,sans-serif;font-size:14px;color:#52657a;line-height:1.45}
+.form-actions{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding:0 0 0;margin-top:-1px}
+.btn-action{min-height:53px;min-width:218px;display:flex;flex-direction:row;gap:12px;align-items:center;justify-content:center;border:0;border-radius:11px;padding:12px 22px;font-size:17px;font-weight:800;text-transform:none;letter-spacing:0;box-shadow:0 4px 9px rgba(12,44,76,.16);transition:transform .16s,box-shadow .16s}
+.btn-action i{font-size:23px}.btn-action:hover{transform:translateY(-2px);box-shadow:0 7px 14px rgba(12,44,76,.2)}
+.btn-new,.btn-search{background:#0867c4;color:#fff}.btn-new:hover,.btn-search:hover{background:#0757a6;color:#fff}
+.btn-save{background:#159b59;color:#fff}.btn-save:hover{background:#0e8248;color:#fff}
+.btn-copy{min-width:330px;background:linear-gradient(100deg,#f4c64e,#efb936);color:#142b45}.btn-copy:hover{background:#e9ae24;color:#142b45}
+/* Consolidado y modales: misma funcionalidad, acabado institucional coherente. */
+#pills-consolidado .card{border:1px solid #d8e2ec;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px rgba(15,45,75,.07)}
+#pills-consolidado .card-header{background:#123e6c;color:#fff;border:0;border-radius:0!important;padding:15px 18px;font-size:15px}
+#pills-consolidado .card-header.bg-primary{background:#123e6c!important;color:#fff!important}
+#pills-consolidado .form-control{height:42px}
+#pills-consolidado .btn{border-radius:7px;font-weight:650}
+.table-consolidado th{background:#eaf1f8!important;color:#173b60!important}
+.modal-content{border-radius:13px;overflow:hidden}.modal-header.bg-primary,.modal-header.bg-info{background:#123e6c!important}
+#alertContainer{z-index:1080!important}
+@media(max-width:1100px){.header-title{font-size:26px}.brand-icon{width:76px;font-size:48px}.brand-lockup{gap:15px}.form-board{gap:14px}.btn-action{min-width:175px}.btn-copy{min-width:260px}}
+@media(max-width:767px){.institutional-header{height:auto;min-height:116px}.header-inner{padding:17px 18px;align-items:flex-start;flex-direction:column;gap:10px}.brand-lockup{gap:12px}.brand-icon{width:48px;font-size:38px}.brand-divider{height:48px;width:3px;flex-basis:3px}.brand-name{font-size:17px;white-space:normal}.brand-subtitle{font-size:13px}.header-title{font-size:22px;text-align:left;border-bottom-width:3px;padding:0 0 5px 0}.header-gold-edge{height:116px;width:48px;opacity:.85}.app-container{padding:12px 10px 0}.app-tabs .nav-link{padding:11px 17px;font-size:15px}.form-board{grid-template-columns:1fr;padding:11px;gap:12px}.modo-edicion{grid-column:1}.two-fields{grid-template-columns:1fr;gap:12px;min-height:0}.service-fields{min-height:0}.payment-fields{min-height:0}.section-heading{height:44px;padding:0 14px;font-size:16px}.section-heading i{font-size:20px}.section-content{padding:13px}.form-actions{grid-column:1;gap:9px}.btn-action,.btn-copy{min-width:calc(50% - 6px);flex:1 1 calc(50% - 6px);font-size:14px;min-height:48px;padding:9px}.btn-action i{font-size:19px}.total-cell label{font-size:12px}.total-cell input,.total-highlight input{font-size:20px!important}.totals-strip{min-height:78px}.observaciones-box{font-size:13px}}
+@media(max-width:390px){.service-fields{grid-template-columns:1fr}.total-cell{padding:6px 4px}.total-cell label{font-size:11px}.total-cell input,.total-highlight input{font-size:17px!important}.btn-action,.btn-copy{min-width:100%;flex-basis:100%}}
 
 </style>
 </head>
-<body>
-<div class="container py-2">
-  <div class="app-header rounded-3 px-4 d-flex flex-column align-items-center justify-content-center">
-    <h1><i class="bi bi-shield-check me-2"></i>Secretaría de Movilidad</h1>
-    <p>Municipio de La Ceja - Gestión de Comparendos</p>
+<body class="app-shell">
+<header class="institutional-header">
+  <div class="header-inner">
+    <div class="brand-lockup">
+      <div class="brand-icon"><i class="bi bi-car-front-fill"></i></div>
+      <div class="brand-divider"></div>
+      <div class="brand-copy"><div class="brand-name">SECRETARÍA DE MOVILIDAD</div><div class="brand-subtitle">Municipio de La Ceja - Antioquia</div></div>
+    </div>
+    <div class="header-title">Gestión de Comparendos</div>
   </div>
-  
-  <ul class="nav nav-pills mb-3 justify-content-center" id="pills-tab" role="tablist">
-    <li class="nav-item" role="presentation">
-      <button class="nav-link active px-4" id="pills-form-tab" data-bs-toggle="pill" data-bs-target="#pills-form" type="button" role="tab">
-        <i class="bi bi-file-earmark-text me-2"></i>Formulario
-      </button>
-    </li>
-    <li class="nav-item" role="presentation">
-      <button class="nav-link px-4" id="pills-consolidado-tab" data-bs-toggle="pill" data-bs-target="#pills-consolidado" type="button" role="tab" onclick="cargarConsolidado()">
-        <i class="bi bi-table me-2"></i>Consolidado
-      </button>
-    </li>
+  <div class="header-gold-edge"></div>
+</header>
+<main class="container-fluid app-container">
+  <ul class="nav nav-tabs app-tabs" id="pills-tab" role="tablist">
+    <li class="nav-item" role="presentation"><button class="nav-link active" id="pills-form-tab" data-bs-toggle="pill" data-bs-target="#pills-form" type="button" role="tab"><i class="bi bi-file-earmark-text-fill me-2"></i>Formulario</button></li>
+    <li class="nav-item" role="presentation"><button class="nav-link" id="pills-consolidado-tab" data-bs-toggle="pill" data-bs-target="#pills-consolidado" type="button" role="tab" onclick="cargarConsolidado()"><i class="bi bi-bar-chart-fill me-2"></i>Consolidado</button></li>
   </ul>
-
   <div class="tab-content" id="pills-tabContent">
-    <!-- PESTAÑA FORMULARIO -->
     <div class="tab-pane fade show active" id="pills-form" role="tabpanel">
-      <form id="comparendoForm">
+      <form id="comparendoForm" class="form-board">
         <input type="hidden" id="filaActual" value="">
-        <div id="modoEdicion" class="modo-edicion">
-          <i class="bi bi-pencil-fill"></i>
-          <span id="textoModoEdicion">MODO EDICIÓN: está modificando un registro existente.</span>
-        </div>
-        
-        <div class="card">
-          <div class="card-header"><i class="bi bi-person-vcard me-2"></i>Datos del Contribuyente</div>
-          <div class="card-body">
-            <div class="row g-3">
-              <div class="col-md-4">
-                <label for="cedulaInfractor" class="form-label">Nro. Identificación del Infractor *</label>
-                <input type="text" class="form-control" id="cedulaInfractor" inputmode="numeric" autocomplete="off" required placeholder="Ej: 123456789">
-                <div class="invalid-feedback" id="cedulaError"></div>
-              </div>
-              <div class="col-md-8">
-                <label for="nombre" class="form-label">Nombre Infractor / Autorizado *</label>
-                <input type="text" class="form-control" id="nombre" required placeholder="Nombre completo" oninput="this.value = this.value.toUpperCase()">
-              </div>
-            </div>
+        <div id="modoEdicion" class="modo-edicion"><i class="bi bi-pencil-fill"></i><span id="textoModoEdicion">MODO EDICIÓN: está modificando un registro existente.</span></div>
+        <section class="form-card">
+          <div class="section-heading"><i class="bi bi-person-fill"></i><span>Datos del infractor</span></div>
+          <div class="section-content two-fields">
+            <div class="field"><label for="cedulaInfractor" class="form-label">Cédula del infractor <b>*</b></label><input type="text" class="form-control" id="cedulaInfractor" inputmode="numeric" autocomplete="off" required placeholder="Ingrese la cédula"><div class="invalid-feedback" id="cedulaError"></div></div>
+            <div class="field"><label for="nombre" class="form-label">Nombre del infractor <b>*</b></label><input type="text" class="form-control" id="nombre" required placeholder="Nombre en mayúsculas" oninput="this.value = this.value.toUpperCase()"></div>
           </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header"><i class="bi bi-car-front me-2"></i>Información del Comparendo</div>
-          <div class="card-body">
-            <div class="row g-3">
-              <div class="col-md-3">
-                <label for="placa" class="form-label">Placa *</label>
-                <input type="text" class="form-control text-uppercase fw-bold text-center fs-5" id="placa" maxlength="6" required placeholder="ABC123" oninput="this.value = this.value.toUpperCase()">
-                <div class="invalid-feedback" id="placaError"></div>
-              </div>
-              <div class="col-md-3">
-                <label for="tipoInfraccion" class="form-label">Tipo de Infracción *</label>
-                <select class="form-select" id="tipoInfraccion" required onchange="verificarTipoInfraccion()">
-                  <option value="">Seleccione...</option>
-                  <option value="Comparendo">Comparendo</option>
-                  <option value="Accidente">Accidente</option>
-                </select>
-              </div>
-              <div class="col-md-3">
-                <label for="tipoAgente" class="form-label">Tipo de Agente</label>
-                <select class="form-select" id="tipoAgente" required onchange="autocompletarComparendo()">
-                  <option value="">Seleccione...</option>
-                  <option value="Agentes de Tránsito (Autoridades locales)">Agentes de Tránsito (Autoridades locales)</option>
-                  <option value="Policía de Tránsito y Transporte">Policía de Tránsito y Transporte</option>
-                </select>
-              </div>
-              <div class="col-md-3">
-                <label for="numeroComparendo" class="form-label">Nro. Comparendo</label>
-                <input type="text" class="form-control" id="numeroComparendo" required placeholder="Número">
-              </div>
-            </div>
+        </section>
+        <section class="form-card">
+          <div class="section-heading"><i class="bi bi-car-front-fill"></i><span>Información del comparendo</span></div>
+          <div class="section-content two-fields">
+            <div class="field"><label for="placa" class="form-label">Placa <b>*</b></label><input type="text" class="form-control text-uppercase fw-bold" id="placa" maxlength="6" required placeholder="Ingrese la placa" oninput="this.value = this.value.toUpperCase()"><div class="invalid-feedback" id="placaError"></div></div>
+            <div class="field"><label for="tipoInfraccion" class="form-label">Tipo de infracción <b>*</b></label><select class="form-select" id="tipoInfraccion" required onchange="verificarTipoInfraccion()"><option value="">Seleccione...</option><option value="Comparendo">Comparendo</option><option value="Accidente">Accidente</option></select></div>
+            <div class="field"><label for="tipoAgente" class="form-label">Tipo de Agente <b>*</b></label><select class="form-select" id="tipoAgente" required onchange="autocompletarComparendo()"><option value="">Seleccione...</option><option value="Agentes de Tránsito (Autoridades locales)">Agentes de Tránsito (Autoridades locales)</option><option value="Policía de Tránsito y Transporte">Policía de Tránsito y Transporte</option></select></div>
+            <div class="field"><label for="numeroComparendo" class="form-label">Nro. Comparendo <b>*</b></label><input type="text" class="form-control" id="numeroComparendo" required placeholder="Ingrese el número"></div>
           </div>
-        </div>
-
-        <div class="row g-3">
-          <div class="col-md-6">
-            <div class="card h-100">
-              <div class="card-header"><i class="bi bi-truck me-2"></i>Valores del Servicio</div>
-              <div class="card-body">
-                <div class="d-flex align-items-center gap-3 mb-3">
-                  <div class="icon-box">
-                    <img src="https://arieltobon2026.github.io/grua.png" alt="Grúa" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <i class="bi bi-truck-front-fill text-secondary" style="display:none;"></i>
-                  </div>
-                  <div class="flex-grow-1">
-                    <div class="mb-3">
-                      <label for="valorGrua" class="form-label">Valor Grúa</label>
-                      <div class="input-group">
-                        <span class="input-group-text">$</span>
-                        <input type="number" class="form-control" id="valorGrua" value="0" min="0" step="1" oninput="calcularTotales()">
-                      </div>
-                    </div>
-                    <div class="mb-0">
-                      <label for="valorParqueadero" class="form-label">Valor Parqueadero</label>
-                      <div class="input-group">
-                        <span class="input-group-text">$</span>
-                        <input type="number" class="form-control" id="valorParqueadero" value="0" min="0" step="1" oninput="calcularTotales()">
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+        </section>
+        <section class="form-card">
+          <div class="section-heading"><i class="bi bi-coin gold-icon"></i><span>Valores del servicio</span></div>
+          <div class="section-content service-fields">
+            <div class="field"><label for="valorGrua" class="form-label">Valor Grúa <b>*</b></label><div class="input-group"><span class="input-group-text">$</span><input type="number" class="form-control" id="valorGrua" value="0" min="0" step="1" oninput="calcularTotales()"></div></div>
+            <div class="field"><label for="valorParqueadero" class="form-label">Valor Parqueadero <b>*</b></label><div class="input-group"><span class="input-group-text">$</span><input type="number" class="form-control" id="valorParqueadero" value="0" min="0" step="1" oninput="calcularTotales()"></div></div>
+            <div class="field field-full"><label for="convenioPago" class="form-label">Convenio <b>*</b></label><select class="form-select" id="convenioPago"><option value="13627">13627 (La Ceja)</option></select></div>
           </div>
-          <div class="col-md-6">
-            <div class="card h-100">
-              <div class="card-header"><i class="bi bi-calculator me-2"></i>Resumen de Totales</div>
-              <div class="card-body">
-                <div class="row g-2">
-                  <div class="col-12 d-flex justify-content-between align-items-center bg-light p-2 rounded">
-                    <label for="subtotal" class="mb-0 fw-semibold small text-uppercase">Subtotal</label>
-                    <input type="text" class="form-control form-control-sm bg-transparent border-0 text-end fw-bold" id="subtotal" value="$ 0" readonly style="max-width: 120px;">
-                  </div>
-                  <div class="col-12 d-flex justify-content-between align-items-center bg-light p-2 rounded">
-                    <label for="iva" class="mb-0 fw-semibold small text-uppercase">IVA 19%</label>
-                    <input type="text" class="form-control form-control-sm bg-transparent border-0 text-end fw-bold" id="iva" value="$ 0" readonly style="max-width: 120px;">
-                  </div>
-                  <div class="col-12 text-center text-muted small my-1" style="letter-spacing: 2px;">**************************************</div>
-                  <div class="col-12 d-flex justify-content-between align-items-center bg-success bg-opacity-10 p-3 rounded border border-success border-opacity-25">
-                    <label for="total" class="mb-0 fw-bold text-success text-uppercase">Total Facturado</label>
-                    <input type="text" class="form-control bg-transparent border-0 text-end fw-bold text-success fs-5" id="total" value="$ 0" readonly style="max-width: 150px;">
-                  </div>
-                </div>
-              </div>
-            </div>
+        </section>
+        <section class="form-card">
+          <div class="section-heading"><i class="bi bi-calendar3"></i><span>Datos de pago</span></div>
+          <div class="section-content payment-fields"><div class="field field-full"><label for="fechaPago" class="form-label">Fecha de Pago <b>*</b></label><input type="date" class="form-control" id="fechaPago" required></div></div>
+        </section>
+        <section class="form-card totals-card">
+          <div class="section-heading"><i class="bi bi-calculator-fill"></i><span>Resumen de totales</span></div>
+          <div class="totals-strip">
+            <div class="total-cell"><label for="subtotal">Subtotal</label><input type="text" id="subtotal" value="$ 0" readonly></div>
+            <div class="total-cell"><label for="iva">IVA 19%</label><input type="text" id="iva" value="$ 0" readonly></div>
+            <div class="total-cell total-highlight"><label for="total">Total Facturado</label><input type="text" id="total" value="$ 0" readonly></div>
           </div>
-        </div>
-
-        <div class="card mt-3">
-          <div class="card-header"><i class="bi bi-credit-card me-2"></i>Datos de Pago</div>
-          <div class="card-body">
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label for="convenioPago" class="form-label">Convenio de Pago</label>
-                <select class="form-select" id="convenioPago">
-                  <option value="13627">13627</option>
-                </select>
-              </div>
-              <div class="col-md-6">
-                <label for="fechaPago" class="form-label">Fecha de Pago *</label>
-                <input type="date" class="form-control" id="fechaPago" required>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card mt-3">
-          <div class="card-header"><i class="bi bi-card-text me-2"></i>Observaciones Generadas</div>
-          <div class="card-body">
-            <div id="observacionesTexto" class="observaciones-box">Complete el formulario para generar el texto de observaciones...</div>
-          </div>
-        </div>
-
-        <div class="d-flex flex-wrap justify-content-center gap-2 mt-4 pt-3 border-top">
-          <button type="button" class="btn btn-outline-secondary btn-action" onclick="nuevoFormulario()">
-            <i class="bi bi-file-earmark-plus"></i><span>Nuevo</span>
-          </button>
-          <button type="submit" class="btn btn-success btn-action">
-            <i class="bi bi-save-fill"></i><span id="textoBotonGuardar">Guardar</span>
-          </button>
-          <button type="button" class="btn btn-info btn-action text-white" onclick="mostrarModalBusqueda()">
-            <i class="bi bi-search"></i><span>Buscar</span>
-          </button>
-          <button type="button" class="btn btn-secondary btn-action" onclick="copiarObservaciones()">
-            <i class="bi bi-clipboard-fill"></i><span>Portapapeles</span>
-          </button>
+        </section>
+        <section class="form-card observations-card">
+          <div class="section-heading"><i class="bi bi-card-text"></i><span>Observaciones generadas</span></div>
+          <div class="section-content"><div id="observacionesTexto" class="observaciones-box">Complete el formulario para generar el texto de observaciones...</div></div>
+        </section>
+        <div class="form-actions">
+          <button type="button" class="btn btn-new btn-action" onclick="nuevoFormulario()"><i class="bi bi-plus-lg"></i><span>Nuevo</span></button>
+          <button type="submit" class="btn btn-save btn-action"><i class="bi bi-floppy-fill"></i><span id="textoBotonGuardar">Guardar</span></button>
+          <button type="button" class="btn btn-search btn-action" onclick="mostrarModalBusqueda()"><i class="bi bi-search"></i><span>Buscar</span></button>
+          <button type="button" class="btn btn-copy btn-action" onclick="copiarObservaciones()"><i class="bi bi-clipboard"></i><span>Copiar observaciones</span></button>
         </div>
       </form>
     </div>
-
     <!-- PESTAÑA CONSOLIDADO -->
     <div class="tab-pane fade" id="pills-consolidado" role="tabpanel">
       <div class="card mb-3 border-primary border-opacity-25">
@@ -557,7 +304,6 @@ body {
       </div>
     </div>
   </div>
-  
   <div id="alertContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1050;"></div>
 </div>
 
@@ -631,10 +377,12 @@ body {
   </div>
 </div>
 
+
+</main>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 // ⚠️ 1. REEMPLAZA ESTA URL CON LA DE TU PROPIA IMPLEMENTACIÓN DE APPS SCRIPT
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWk2_Z6Bfi-bt8WFpYLCzFR2CUAMAxL1z595UfitvRlWpXukxh6YNtsFKHQQzH7GkJ/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxkNZHgnx1VF9Bi3rwB326wGWbnqgGiOXzKQHcM-c0gB1A77BkBIF0_2kDpMG9QhsdX/exec";
 
 let filaEditando = null;
 let registrosBusquedaActual = [];

@@ -72,6 +72,219 @@ body { background-color: var(--bg-color); font-family: 'Inter', system-ui, -appl
   .btn-action { min-width: 80px; font-size: 0.7rem; padding: 0.5rem; } 
   .btn-action i { font-size: 1.1rem; } 
 }
+
+/* =========================================================
+   REDISEÑO VISUAL INSTITUCIONAL
+   Solo presentación: no modifica funciones, reglas ni IDs.
+   ========================================================= */
+:root {
+  --primary-color: #173f66;
+  --navy: #123653;
+  --navy-deep: #0d2942;
+  --gold: #d5ad55;
+  --page: #f3f6fa;
+  --ink: #243447;
+  --muted: #667789;
+  --line: #e2e8f0;
+  --success-deep: #16734a;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  padding-bottom: 3rem;
+}
+.container.py-2 { max-width: 1440px; padding-top: 18px !important; }
+.app-header {
+  position: relative;
+  overflow: hidden;
+  min-height: 142px;
+  padding: 28px 24px !important;
+  margin-bottom: 22px;
+  border-radius: 18px !important;
+  background: linear-gradient(115deg, var(--navy-deep), #1d527b 72%, #28658b);
+  box-shadow: 0 12px 30px rgba(13, 41, 66, .16);
+  text-align: left;
+  align-items: flex-start !important;
+}
+.app-header:after {
+  content: "";
+  position: absolute;
+  width: 260px; height: 260px;
+  right: -55px; top: -120px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgba(255,255,255,.035), 0 0 0 58px rgba(255,255,255,.025);
+}
+.app-header h1 {
+  position: relative; z-index: 1;
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  font-weight: 750; letter-spacing: -.5px;
+}
+.app-header h1 i { color: var(--gold); }
+.app-header p {
+  position: relative; z-index: 1;
+  margin-top: 7px; font-size: .95rem; color: rgba(255,255,255,.82);
+}
+#pills-tab {
+  display: flex; gap: 8px;
+  padding: 7px; width: fit-content; max-width: 100%;
+  margin: 0 auto 20px !important;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(25,45,65,.045);
+}
+#pills-tab .nav-link {
+  border-radius: 9px; padding: 11px 22px !important;
+  color: #536579; font-weight: 650; transition: .2s ease;
+}
+#pills-tab .nav-link.active {
+  color: #fff; background: var(--navy);
+  box-shadow: 0 4px 10px rgba(18,54,83,.18);
+}
+.card {
+  overflow: hidden;
+  border: 1px solid rgba(220,228,237,.9);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(24,49,75,.045);
+  margin-bottom: 18px;
+}
+.card:hover { box-shadow: 0 8px 24px rgba(24,49,75,.075); }
+.card-header {
+  display: flex; align-items: center;
+  min-height: 54px;
+  padding: 14px 19px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  color: var(--navy);
+  font-size: .82rem; font-weight: 750;
+  letter-spacing: .055em;
+}
+.card-header i { color: #b18a36; font-size: 1.05rem; }
+.card-body { padding: 21px; }
+.form-label {
+  color: #42556a; font-size: .82rem;
+  font-weight: 650; margin-bottom: 7px;
+}
+.form-control, .form-select {
+  min-height: 44px;
+  border: 1px solid #d7e0e9;
+  border-radius: 9px;
+  padding: 10px 12px;
+  color: #243447; background-color: #fff;
+  font-size: .91rem;
+}
+.form-control:focus, .form-select:focus {
+  border-color: #6e94b4;
+  box-shadow: 0 0 0 3px rgba(35,91,133,.12);
+}
+.form-control[readonly] { background: #f4f7fa; }
+.input-group-text {
+  border-color: #d7e0e9; background: #f4f7fa;
+  color: #61758a; font-weight: 700;
+}
+.icon-box {
+  width: 70px; height: 70px; border-radius: 14px;
+  background: #edf3f8; color: var(--navy);
+}
+.modo-edicion {
+  border: 1px solid #f1d48b;
+  border-left: 5px solid #d6a63c;
+  border-radius: 10px;
+  background: #fff8e8;
+  color: #805d18;
+}
+.observaciones-box {
+  border: 1px dashed #bdcbd9;
+  border-radius: 10px;
+  background: #f6f8fb;
+  color: #3d5064;
+  font-size: .88rem;
+  line-height: 1.7;
+}
+.btn {
+  border-radius: 9px;
+  font-weight: 650;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--navy); border-color: var(--navy); }
+.btn-primary:hover, .btn-primary:focus {
+  background: #204f73; border-color: #204f73;
+}
+.btn-success { background: #18764e; border-color: #18764e; }
+.btn-info { background: #397b9f; border-color: #397b9f; }
+.btn-action {
+  min-width: 116px; min-height: 76px;
+  border-radius: 11px; letter-spacing: .035em;
+  box-shadow: 0 3px 9px rgba(20,40,60,.06);
+}
+.btn-action i { font-size: 1.35rem; }
+#comparendoForm > .d-flex.flex-wrap {
+  padding-top: 20px !important;
+  border-top: 1px solid #dce4ec !important;
+}
+.bg-success.bg-opacity-10 {
+  background: #eaf6ef !important;
+}
+.border-success.border-opacity-25 { border-color: #b8dfc8 !important; }
+.text-success { color: var(--success-deep) !important; }
+#total { font-size: 1.25rem !important; }
+#pills-consolidado .card-header.bg-primary {
+  background: #edf3f8 !important; color: var(--navy) !important;
+}
+.table-responsive { border-radius: 10px; }
+.table-consolidado {
+  min-width: 1250px;
+  margin-bottom: 0;
+}
+.table-consolidado th {
+  padding: 13px 12px;
+  background: #edf2f7;
+  color: #344b61;
+  border-color: #dce4ec;
+  font-size: .72rem;
+  font-weight: 750;
+  letter-spacing: .035em;
+}
+.table-consolidado td {
+  padding: 12px;
+  color: #405367;
+  border-color: #e5ebf1;
+  font-size: .82rem;
+}
+.table-consolidado tbody tr:hover { background: #f5f8fb; }
+.table-consolidado tfoot td {
+  padding: 14px 12px;
+  background: #edf3f8;
+  color: var(--navy);
+  font-weight: 750;
+}
+.modal-content { border: 0; border-radius: 15px; overflow: hidden; }
+.modal-header.bg-primary { background: var(--navy) !important; }
+.alert-custom {
+  border: 1px solid rgba(0,0,0,.04);
+  border-radius: 11px;
+  box-shadow: 0 8px 24px rgba(20,40,60,.14);
+}
+@media (max-width: 767.98px) {
+  .container.py-2 { padding-left: 12px; padding-right: 12px; }
+  .app-header { min-height: 118px; padding: 22px 18px !important; }
+  .app-header h1 { font-size: 1.25rem; }
+  .app-header p { font-size: .8rem; }
+  .card-body { padding: 16px; }
+  #pills-tab { width: 100%; }
+  #pills-tab .nav-link { flex: 1; padding: 10px 12px !important; }
+  .btn-action { flex: 1 1 calc(50% - 8px); min-width: 0; min-height: 68px; }
+  #comparendoForm > .row.g-3 > div { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+
 </style>
 </head>
 <body>
